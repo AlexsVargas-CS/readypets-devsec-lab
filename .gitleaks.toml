@@ -7,5 +7,5 @@ useDefault = true
 [[rules]]
 id = "readypets-dispatch-hmac-key"
 description = "ReadyPets dispatch HMAC signing key (S-04)"
-regex = '''rpdk_(live|test)_[A-Za-z0-9]{24,}'''
+regex = '''rpdk_(?:live|test)_[A-Za-z0-9]{24,}'''
 keywords = ["rpdk_"]
