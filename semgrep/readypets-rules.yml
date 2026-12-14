@@ -1,0 +1,44 @@
+# ReadyPets SAST rules. Each rule maps to a rule in docs/devsec/secure-coding.md.
+rules:
+  - id: rp-sql-built-from-input
+    message: >-
+      SC-1: database query text is built at runtime. Use a constant query with $1 parameters.
+    severity: ERROR
+    languages: [typescript, javascript]
+    patterns:
+      - pattern: $DB.query($Q, ...)
+      - pattern-not: $DB.query("...", ...)
+      - pattern-not: $DB.query('...', ...)
+
+  - id: rp-hmac-timing-unsafe-compare
+    message: >-
+      SC-2: HMAC signature compared with === or ==. Use crypto.timingSafeEqual.
+    severity: ERROR
+    languages: [typescript, javascript]
+    patterns:
+      - pattern-inside: |
+          const $EXP = createHmac(...).update(...).digest(...);
+          ...
+      - pattern-either:
+          - pattern: $EXP === $SIG
+          - pattern: $SIG === $EXP
+          - pattern: $EXP == $SIG
+          - pattern: $SIG == $EXP
+
+  - id: rp-insecure-random
+    message: >-
+      SC-3: Math.random() is not a secure random source. Use crypto.randomInt or randomBytes for codes and tokens.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern: Math.random()
+
+  - id: rp-log-auth-header
+    message: >-
+      SC-4: authorization header written to a log. Never log tokens or credentials.
+    severity: ERROR
+    languages: [typescript, javascript]
+    patterns:
+      - pattern: $L.$M(..., <... $R.headers.authorization ...>, ...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: ^(log|info|warn|error|debug)$

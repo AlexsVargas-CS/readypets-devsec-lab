@@ -1,0 +1,6 @@
+# Security-sensitive paths need a security-team review. In Ready-Pets this would list
+# the security team (Alex, Joel, Eman). In this lab, the owner is the only account.
+/.github/          @AlexsVargas-CS
+/semgrep/          @AlexsVargas-CS
+/.gitleaks.toml    @AlexsVargas-CS
+/src/dispatch/     @AlexsVargas-CS

@@ -1,0 +1,11 @@
+# gitleaks config: default rules plus ReadyPets-specific key formats.
+title = "ReadyPets secret scanning"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "readypets-dispatch-hmac-key"
+description = "ReadyPets dispatch HMAC signing key (S-04)"
+regex = '''rpdk_(live|test)_[A-Za-z0-9]{24,}'''
+keywords = ["rpdk_"]

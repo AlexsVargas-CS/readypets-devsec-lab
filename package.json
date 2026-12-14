@@ -1,0 +1,19 @@
+{
+  "name": "readypets-devsec-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DevSec validation lab for Ready-Pets (CSC 4260). Fixtures only.",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "jsonwebtoken": "9.0.3",
+    "lodash": "4.18.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.46.0"
+  }
+}
