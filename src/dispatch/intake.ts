@@ -40,6 +40,5 @@ export function logDispatch(logger: Logger, req: DispatchRequest, incidentId: st
 
 // In: incident status from the database. Out: true when responders may still open it.
 export function isOpen(status: string): boolean {
-  console.log('checking status', status);
-  return status == 'open';
+  return status === 'open';
 }
