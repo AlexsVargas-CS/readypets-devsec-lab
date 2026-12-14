@@ -1,2 +1,6 @@
-// Dispatch signing config.
-export const DISPATCH_HMAC_KEY = 'rpdk_live_9fQ2mXv7Lp4Tz8Rk1Wc6Ny3Hb5Dj0Sa'; // FAKE test value
+// Dispatch signing config. The key comes from the environment, never from source.
+export function dispatchKey(): string {
+  const key = process.env.READYPETS_DISPATCH_HMAC_KEY;
+  if (!key) throw new Error('READYPETS_DISPATCH_HMAC_KEY is not set'); // fail closed
+  return key;
+}
